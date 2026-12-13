@@ -181,8 +181,12 @@ export function createMDEditor<
       );
       // eslint-disable-next-line react-hooks/exhaustive-deps
       useMemo(() => previewType !== state.preview && dispatch({ preview: previewType }), [previewType]);
-      // eslint-disable-next-line react-hooks/exhaustive-deps
-      useMemo(() => tabSize !== state.tabSize && dispatch({ tabSize }), [tabSize]);
+      useMemo(() => {
+        if (tabSize !== state.tabSize || defaultTabEnable !== state.defaultTabEnable) {
+          dispatch({ tabSize, defaultTabEnable });
+        }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+      }, [tabSize, defaultTabEnable]);
       useMemo(
         () => highlightEnable !== state.highlightEnable && dispatch({ highlightEnable }),
         // eslint-disable-next-line react-hooks/exhaustive-deps
