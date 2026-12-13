@@ -58,22 +58,17 @@ export default function Textarea(props: TextAreaProps) {
     }
   }, [textareaWarp]);
 
-  const onKeyDown = (e: KeyboardEvent | React.KeyboardEvent<HTMLTextAreaElement>) => {
-    handleKeyDown(e, tabSize, defaultTabEnable);
-    shortcuts(e, [...(commands || []), ...(extraCommands || [])], executeRef.current, dispatch, statesRef.current);
-  };
   useEffect(() => {
-    if (textRef.current) {
-      textRef.current.addEventListener('keydown', onKeyDown);
-    }
-    return () => {
-      if (textRef.current) {
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        textRef.current.removeEventListener('keydown', onKeyDown);
-      }
+    const textarea = textRef.current;
+    if (!textarea) return;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      handleKeyDown(e, tabSize, defaultTabEnable);
+      shortcuts(e, [...(commands || []), ...(extraCommands || [])], executeRef.current, dispatch, statesRef.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    textarea.addEventListener('keydown', onKeyDown);
+    return () => textarea.removeEventListener('keydown', onKeyDown);
+  }, [tabSize, defaultTabEnable, commands, extraCommands, dispatch]);
 
   return (
     <textarea
