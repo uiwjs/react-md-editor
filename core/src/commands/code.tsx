@@ -77,18 +77,15 @@ export const code: ICommand = {
   ),
   execute: (state: ExecuteState, api: TextAreaTextApi) => {
     if (state.selectedText.indexOf('\n') === -1) {
-      const newSelectionRange = selectWord({
-        text: state.text,
-        selection: state.selection,
-        prefix: state.command.prefix!,
-      });
+      const runs = state.selectedText.match(/`+/g) || [];
+      const longest = runs.reduce((max, run) => Math.max(max, run.length), 0);
+      const marker = longest ? '`'.repeat(longest + 1) : state.command.prefix!;
+      const pad = state.selectedText.startsWith('`') || state.selectedText.endsWith('`');
+      const prefix = pad ? marker + ' ' : marker;
+      const suffix = pad ? ' ' + marker : marker;
+      const newSelectionRange = selectWord({ text: state.text, selection: state.selection, prefix, suffix });
       const state1 = api.setSelectionRange(newSelectionRange);
-      executeCommand({
-        api,
-        selectedText: state1.selectedText,
-        selection: state.selection,
-        prefix: state.command.prefix!,
-      });
+      executeCommand({ api, selectedText: state1.selectedText, selection: state.selection, prefix, suffix });
     } else {
       codeBlock.execute!(state, api);
     }

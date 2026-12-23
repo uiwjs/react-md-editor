@@ -136,6 +136,26 @@ it('MDEditor commands code', async () => {
   expect(handleChange).toHaveReturnedWith('`He ll`o \nWold!');
 });
 
+it.each([
+  ['a`b', '``a`b``'],
+  ['a``b', '```a``b```'],
+  ['`leading', '`` `leading ``'],
+  ['trailing`', '`` trailing` ``'],
+])('toggles inline code containing backticks: %s', (source, wrapped) => {
+  const Editor = () => {
+    const [value, setValue] = React.useState(source);
+    return <MDEditor value={value} textareaProps={{ title: 'test' }} onChange={(text) => setValue(text || '')} />;
+  };
+  render(<Editor />);
+  const input = screen.getByTitle<HTMLTextAreaElement>('test');
+  const button = screen.getByLabelText('Insert code (ctrl + j)');
+  input.setSelectionRange(0, source.length);
+  fireEvent.click(button);
+  expect(input).toHaveValue(wrapped);
+  fireEvent.click(button);
+  expect(input).toHaveValue(source);
+});
+
 it('MDEditor commands selectOptions code', async () => {
   const handleChange = jest.fn((value) => value);
   render(<MDEditor value={`Hello\nWold!`} textareaProps={{ title: 'test' }} onChange={handleChange} />);
