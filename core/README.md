@@ -1207,6 +1207,7 @@ As always, thanks to our amazing contributors!
 <a href="https://github.com/jnishiyama" title="James Finucane"><img src="https://avatars.githubusercontent.com/u/2048195?v=4" width="42;" alt="James Finucane"/></a>
 <a href="https://github.com/allforabit" title="Kevin Nolan"><img src="https://avatars.githubusercontent.com/u/537189?v=4" width="42;" alt="Kevin Nolan"/></a>
 <a href="https://github.com/luxiaoyu070" title="Leo"><img src="https://avatars.githubusercontent.com/u/284884424?v=4" width="42;" alt="Leo"/></a>
+<a href="https://github.com/leo-chen-ai" title="Leo.chen"><img src="https://avatars.githubusercontent.com/u/24261755?v=4" width="42;" alt="Leo.chen"/></a>
 <a href="https://github.com/liamstamper" title="Liam Stamper"><img src="https://avatars.githubusercontent.com/u/136619788?v=4" width="42;" alt="Liam Stamper"/></a>
 <a href="https://github.com/kseikyo" title="Lucas Sierota"><img src="https://avatars.githubusercontent.com/u/29212286?v=4" width="42;" alt="Lucas Sierota"/></a>
 <a href="https://github.com/michaelkramer" title="Michael Kramer"><img src="https://avatars.githubusercontent.com/u/6052223?v=4" width="42;" alt="Michael Kramer"/></a>
