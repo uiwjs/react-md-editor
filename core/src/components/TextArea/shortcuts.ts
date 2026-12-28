@@ -42,15 +42,19 @@ export function getShortcut(
 
   let equal = !!data[shortcuts.join('+')];
   let command = equal ? data[shortcuts.join('+')] : undefined;
+  let matchedKeys = 0;
 
   Object.keys(data).forEach((item) => {
-    const isequal = item.split('+').every((v) => {
+    const keys = item.split('+');
+    const isequal = keys.every((v) => {
       if (/ctrlcmd/.test(v)) {
         return shortcuts.includes('ctrl') || shortcuts.includes('cmd');
       }
       return shortcuts.includes(v);
     });
-    if (isequal) {
+    // `ctrl+j` also matches when `ctrl+shift+j` is pressed, so the shortcut with the most keys wins.
+    if (isequal && keys.length >= matchedKeys) {
+      matchedKeys = keys.length;
       command = data[item];
     }
   });
