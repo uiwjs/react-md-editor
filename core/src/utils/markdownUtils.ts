@@ -176,8 +176,11 @@ export function executeCommand({
   suffix?: string;
 }) {
   if (isAlreadyWrapped(selectedText, prefix, suffix)) {
-    api.replaceSelection(selectedText.slice(prefix.length, suffix.length ? -suffix.length : undefined));
-    api.setSelectionRange({ start: selection.start - prefix.length, end: selection.end - prefix.length });
+    const text = selectedText.slice(prefix.length, suffix.length ? -suffix.length : undefined);
+    const { end } = api.replaceSelection(text).selection;
+    // The selection may include the markers, so keep it inside the text that is left.
+    const keepInside = (position: number) => Math.min(Math.max(position - prefix.length, end - text.length), end);
+    api.setSelectionRange({ start: keepInside(selection.start), end: keepInside(selection.end) });
   } else {
     api.replaceSelection(`${prefix}${selectedText}${suffix}`);
     api.setSelectionRange({ start: selection.start + prefix.length, end: selection.end + prefix.length });

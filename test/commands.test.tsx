@@ -670,3 +670,32 @@ it('MDEditor commands heading6 value === test', async () => {
   fireEvent(btn, new MouseEvent('click', { bubbles: true, cancelable: true }));
   expect(handleChange).toHaveReturnedWith('###### test');
 });
+
+it('MDEditor commands bold keeps the text selected when the markers were selected', () => {
+  const MyComponent = () => {
+    const [value, setValue] = React.useState('abc **foo** def');
+    return <MDEditor value={value} textareaProps={{ title: 'test' }} onChange={setValue} />;
+  };
+  render(<MyComponent />);
+  const btn = screen.getByTitle('Add bold text (ctrl + b)');
+  const input = screen.getByTitle<HTMLTextAreaElement>('test');
+  input.setSelectionRange(4, 11);
+  fireEvent.click(btn);
+  expect(input).toHaveValue('abc foo def');
+  expect([input.selectionStart, input.selectionEnd]).toEqual([4, 7]);
+  fireEvent.click(btn);
+  expect(input).toHaveValue('abc **foo** def');
+});
+
+it('MDEditor commands heading1 keeps the cursor on the line when the heading is removed', () => {
+  const MyComponent = () => {
+    const [value, setValue] = React.useState('# title\nlast line');
+    return <MDEditor value={value} textareaProps={{ title: 'test' }} onChange={setValue} />;
+  };
+  render(<MyComponent />);
+  const input = screen.getByTitle<HTMLTextAreaElement>('test');
+  input.setSelectionRange(0, 0);
+  fireEvent.keyDown(input, { key: '1', code: 'Digit1', ctrlKey: true });
+  expect(input).toHaveValue('title\nlast line');
+  expect([input.selectionStart, input.selectionEnd]).toEqual([0, 0]);
+});
