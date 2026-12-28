@@ -314,7 +314,10 @@ export function createMDEditor<
       }
 
       const containerStyle = { ...other.style, height: state.height || '100%' };
-      const containerClick = () => dispatch({ barPopup: { ...setGroupPopFalse(state.barPopup) } });
+      const containerClick = (event: React.MouseEvent<HTMLDivElement>) => {
+        other.onClick?.(event);
+        dispatch({ barPopup: { ...setGroupPopFalse(state.barPopup) } });
+      };
       const dragBarChange = (newHeight: number) => dispatch({ height: newHeight });
 
       const changeHandle = (evn: React.ChangeEvent<HTMLTextAreaElement>) => {
