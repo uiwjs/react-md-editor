@@ -1,5 +1,5 @@
 import { insertTextAtPosition } from '../../utils/InsertTextAtPosition';
-import { insertBeforeEachLine, selectLine } from '../../utils/markdownUtils';
+import { selectLine } from '../../utils/markdownUtils';
 import { TextAreaTextApi } from '../../commands/';
 
 /**
@@ -75,32 +75,36 @@ export default function handleKeyDown(
         }
       });
       const modifiedText = modifiedTextLine.join('\n');
-      const oldSelectText = target.value.substring(target.selectionStart, target.selectionEnd);
-      const newStarNum = target.value.substring(0, target.selectionStart).length;
+      const { selectionStart, selectionEnd } = target;
 
       textArea.setSelectionRange({
         start: modifiedTextStart,
-        end: target.selectionEnd,
+        end: selectionEnd,
       });
 
-      const modifiedTextObj = insertBeforeEachLine(modifiedText, e.shiftKey ? '' : space);
-
-      let text = modifiedTextObj.modifiedText;
-      if (e.shiftKey) {
-        text = text
-          .split('\n')
-          .map((item) => item.replace(new RegExp(`^${space}`), ''))
-          .join('\n');
+      const lines = modifiedTextLine.map((item) =>
+        e.shiftKey ? item.replace(new RegExp(`^${space}`), '') : space + item,
+      );
+      const text = lines.join('\n');
+      if (text !== modifiedText) {
+        textArea.replaceSelection(text);
       }
-      textArea.replaceSelection(text);
 
-      let startTabSize = e.shiftKey ? -tabSize : tabSize;
-      let endTabSize = e.shiftKey ? -modifiedTextLine.length * tabSize : modifiedTextLine.length * tabSize;
-
+      // A line that is not indented does not change on Shift+Tab, so move the selection by what really changed.
+      // The start stays if it is at the end of the line before the first changed one.
+      const start = selectionStart + lines[0].length - modifiedTextLine[0].length;
       textArea.setSelectionRange({
-        start: newStarNum + startTabSize,
-        end: newStarNum + oldSelectText.length + endTabSize,
+        start: selectionStart < modifiedTextStart ? selectionStart : Math.max(start, modifiedTextStart),
+        end: selectionEnd + text.length - modifiedText.length,
       });
+    } else if (e.shiftKey) {
+      const { selectionStart } = target;
+      const line = selectLine({ text: target.value, selection: { start: selectionStart, end: selectionStart } });
+      if (!space || !target.value.startsWith(space, line.start)) return;
+      textArea.setSelectionRange({ start: line.start, end: line.start + space.length });
+      textArea.replaceSelection('');
+      const position = Math.max(selectionStart - space.length, line.start);
+      textArea.setSelectionRange({ start: position, end: position });
     } else {
       return insertTextAtPosition(target, space);
     }

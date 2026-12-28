@@ -112,3 +112,30 @@ it('keeps the line where the selection starts at its end', () => {
   const value = '- a\n- b';
   expect(pressTab(value, 3, value.length).value).toBe('- a\n    - b');
 });
+
+it('indents lines that are already indented', () => {
+  expect(pressTab('    - a\n- b', 0, 11).value).toBe('        - a\n    - b');
+});
+
+it('outdents the current line on Shift+Tab without a selection', () => {
+  const textarea = pressTab('- a\n    - b\n- c', 11, 11, true);
+  expect(textarea.value).toBe('- a\n- b\n- c');
+  expect([textarea.selectionStart, textarea.selectionEnd]).toEqual([7, 7]);
+});
+
+it('leaves a line that is not indented alone on Shift+Tab without a selection', () => {
+  const textarea = pressTab('- a', 3, 3, true);
+  expect(textarea.value).toBe('- a');
+  expect(textarea.selectionStart).toBe(3);
+});
+
+it.each([
+  ['Tab', 'x\n- a\n- b', '- a\n- b', false, '- a\n    - b'],
+  ['Tab from the end of a line', '- a\n- b', '\n- b', false, '\n    - b'],
+  ['Shift+Tab', 'x\n    - a\n    - b', '    - a\n    - b', true, '- a\n- b'],
+  ['Shift+Tab on lines that are not indented', 'x\n- a\n- b', '- a\n- b', true, '- a\n- b'],
+])('keeps the same text selected after %s', (_name, value, selected, shiftKey, expected) => {
+  const start = value.indexOf(selected);
+  const textarea = pressTab(value, start, start + selected.length, shiftKey);
+  expect(textarea.value.slice(textarea.selectionStart, textarea.selectionEnd)).toBe(expected);
+});
