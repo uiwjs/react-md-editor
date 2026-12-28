@@ -114,6 +114,16 @@ it('MDEditor KeyboardEvent onHeightChange', async () => {
   expect(handleChange).toHaveLength(3);
 });
 
+it('calls onClick and still closes an open toolbar menu', () => {
+  const handleClick = jest.fn();
+  const { container } = render(<MDEditor value="" textareaProps={{ title: 'test' }} onClick={handleClick} />);
+  fireEvent.click(screen.getByLabelText('Insert title'));
+  expect(container.querySelector('.w-md-editor-toolbar-child.active')).toBeInTheDocument();
+  fireEvent.click(screen.getByTitle('test'));
+  expect(handleClick).toHaveBeenCalledTimes(1);
+  expect(container.querySelector('.w-md-editor-toolbar-child.active')).not.toBeInTheDocument();
+});
+
 describe.each(modeEditors)('MDEditor %s mode', (modeName, EditorComponent) => {
   it('exposes Markdown preview component', () => {
     expect(EditorComponent.Markdown).toBeDefined();
