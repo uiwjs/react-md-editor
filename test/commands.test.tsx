@@ -180,6 +180,16 @@ it('MDEditor commands code `ctrlcmd+j`', async () => {
   expect(handleChange).toHaveReturnedWith('```\nHello\n```');
 });
 
+it.each([
+  ['before', [commands.codeBlock, commands.code]],
+  ['after', [commands.code, commands.codeBlock]],
+])('MDEditor commands `ctrlcmd+shift+j` inserts a code block when it is listed %s code', (_name, list) => {
+  const handleChange = jest.fn();
+  render(<MDEditor value="Hello" commands={list} textareaProps={{ title: 'test' }} onChange={handleChange} />);
+  fireEvent.keyDown(screen.getByTitle('test'), { key: 'J', code: 'KeyJ', ctrlKey: true, shiftKey: true });
+  expect(handleChange.mock.calls[0][0]).toBe('```\nHello\n```');
+});
+
 it('MDEditor commands quote', async () => {
   const MyComponent = () => {
     const [value, setValue] = React.useState('title');
