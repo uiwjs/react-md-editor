@@ -77,3 +77,24 @@ describe.each(editors)('%s editor disabled state', (_mode, Editor) => {
     expect(container.querySelector('.w-md-editor-show-live')).toBeInTheDocument();
   });
 });
+
+it('keeps the text of a read-only editor', () => {
+  const onChange = jest.fn();
+  render(<MDEditor value="- hello" readOnly onChange={onChange} />);
+  const textarea = screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'Markdown editor' });
+  textarea.focus();
+  textarea.setSelectionRange(7, 7);
+
+  fireEvent.click(screen.getByRole('button', { name: 'Add bold text (ctrl + b)' }));
+  fireEvent.keyDown(textarea, { key: 'b', code: 'KeyB', ctrlKey: true });
+  fireEvent.keyDown(textarea, { key: 'Enter', code: 'Enter', keyCode: 13 });
+  expect(onChange).not.toHaveBeenCalled();
+  expect(textarea).toHaveValue('- hello');
+});
+
+it('lets Tab move the focus out of a read-only editor', () => {
+  render(<MDEditor value="hello" readOnly />);
+  const textarea = screen.getByRole('textbox', { name: 'Markdown editor' });
+  expect(fireEvent.keyDown(textarea, { key: 'Tab', code: 'Tab' })).toBe(true);
+  expect(textarea).toHaveValue('hello');
+});

@@ -63,7 +63,9 @@ export default function Textarea(props: TextAreaProps) {
     if (!textarea) return;
 
     const onKeyDown = (e: KeyboardEvent) => {
-      handleKeyDown(e, tabSize, defaultTabEnable);
+      if (!textarea.readOnly) {
+        handleKeyDown(e, tabSize, defaultTabEnable);
+      }
       shortcuts(e, [...(commands || []), ...(extraCommands || [])], executeRef.current, dispatch, statesRef.current);
     };
     textarea.addEventListener('keydown', onKeyDown);
