@@ -1,4 +1,4 @@
-import React, { Fragment, useContext, useEffect, useRef } from 'react';
+import React, { Fragment, useContext, useEffect } from 'react';
 import { type IProps } from '../../Types';
 import { EditorContext, type PreviewType, type ContextStore } from '../../Context';
 import { ICommand } from '../../commands/';
@@ -16,7 +16,6 @@ export function ToolbarItems(props: IToolbarProps) {
   const { prefixCls, overflow } = props;
   const { fullscreen, preview, disabled: editorDisabled, barPopup = {}, components, commandOrchestrator, dispatch } =
     useContext(EditorContext);
-  const originalOverflow = useRef('');
 
   function handleClick(command: ICommand<string>, name?: string) {
     if (!dispatch || editorDisabled) return;
@@ -48,20 +47,17 @@ export function ToolbarItems(props: IToolbarProps) {
   }
 
   useEffect(() => {
-    if (document && overflow) {
-      if (fullscreen) {
-        // prevent scroll on fullscreen
-        document.body.style.overflow = 'hidden';
-      } else {
-        // get the original overflow only the first time
-        if (!originalOverflow.current) {
-          originalOverflow.current = window.getComputedStyle(document.body, null).overflow;
-        }
-        // reset to the original overflow
-        document.body.style.overflow = originalOverflow.current;
-      }
-    }
-  }, [fullscreen, originalOverflow, overflow]);
+    const { style } = document.body;
+    // Every toolbar runs this. Only the first one hides the overflow, so only that one resets it.
+    if (!overflow || !fullscreen || style.overflow === 'hidden') return;
+    const originalOverflow = style.overflow;
+    // prevent scroll on fullscreen
+    style.overflow = 'hidden';
+    return () => {
+      // reset to the original overflow, also when the editor is removed
+      style.overflow = originalOverflow;
+    };
+  }, [fullscreen, overflow]);
 
   return (
     <ul>
