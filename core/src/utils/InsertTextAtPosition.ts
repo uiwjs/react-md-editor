@@ -28,6 +28,9 @@ function canManipulateViaTextNodes(input: HTMLTextAreaElement | HTMLInputElement
  * @returns {void}
  */
 export function insertTextAtPosition(input: HTMLTextAreaElement | HTMLInputElement, text: string): void {
+  // The fallback below also writes to fields that the user cannot edit
+  if (input.readOnly || input.disabled) return;
+
   // Most of the used APIs only work with the field selected
   input.focus();
 
