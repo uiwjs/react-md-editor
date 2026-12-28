@@ -52,6 +52,25 @@ it('accepts a React state setter as onChange', () => {
   expect(markdown.textContent).toBe('');
 });
 
+it('renders the toolbar with the current components', () => {
+  const MyComponent = () => {
+    const [count, setCount] = React.useState(0);
+    return (
+      <>
+        <button onClick={() => setCount(count + 1)}>Add</button>
+        <MDEditor
+          value=""
+          components={{ toolbar: (command) => (command.name === 'bold' ? <b title="count">{count}</b> : null) }}
+        />
+      </>
+    );
+  };
+  render(<MyComponent />);
+  expect(screen.getByTitle('count')).toHaveTextContent('0');
+  fireEvent.click(screen.getByText('Add'));
+  expect(screen.getByTitle('count')).toHaveTextContent('1');
+});
+
 it('MDEditor KeyboardEvent onChange', async () => {
   const handleChange = jest.fn((value, evn, state) => value);
   render(
