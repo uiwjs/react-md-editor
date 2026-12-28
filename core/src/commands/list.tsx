@@ -29,16 +29,13 @@ export const makeList = (
 
   const { modifiedText, insertionLength } = insertBeforeEachLine(state1.selectedText, insertBefore);
   if (insertionLength < 0) {
-    // Remove
+    // Remove, together with one of two line breaks. A single line break has to stay, or the lines would be joined.
     let selectionStart = state1.selection.start;
     let selectionEnd = state1.selection.end;
-    if (state1.selection.start > 0 && state.text.slice(state1.selection.start - 1, state1.selection.start) === '\n') {
+    if (state1.selection.start > 1 && state.text.slice(state1.selection.start - 2, state1.selection.start) === '\n\n') {
       selectionStart -= 1;
     }
-    if (
-      state1.selection.end < state.text.length - 1 &&
-      state.text.slice(state1.selection.end, state1.selection.end + 1) === '\n'
-    ) {
+    if (state.text.slice(state1.selection.end, state1.selection.end + 2) === '\n\n') {
       selectionEnd += 1;
     }
 

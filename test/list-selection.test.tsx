@@ -82,3 +82,13 @@ it('makeList keeps word selection as its default', () => {
   fireEvent.click(screen.getByLabelText('Add unordered list (ctrl + shift + u)'));
   expect(input).toHaveValue('first \n\n- second');
 });
+
+it.each([
+  ['intro\n- one\n- two\noutro', 'intro\none\ntwo\noutro'],
+  ['intro\n\n- one\n- two\n\noutro', 'intro\none\ntwo\noutro'],
+])('removing the list markers of %j does not join the lines around it', (initial, expected) => {
+  const { input } = renderListEditor(initial, commands.unorderedListCommand);
+  input.setSelectionRange(initial.indexOf('- one'), initial.indexOf('two') + 3);
+  fireEvent.click(screen.getByLabelText('Add unordered list (ctrl + shift + u)'));
+  expect(input).toHaveValue(expected);
+});
