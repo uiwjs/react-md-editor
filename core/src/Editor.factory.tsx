@@ -333,7 +333,7 @@ export function createMDEditor<
         }
       };
       return (
-        <EditorContext.Provider value={{ ...state, disabled, dispatch }}>
+        <EditorContext.Provider value={{ ...state, components, disabled, dispatch }}>
           <div
             ref={container}
             className={cls}
