@@ -126,3 +126,25 @@ describe.each(modeEditors)('MDEditor %s mode', (modeName, EditorComponent) => {
     expect(container).toHaveTextContent('console.log("hello")');
   });
 });
+
+describe('body overflow in fullscreen', () => {
+  afterEach(() => {
+    document.body.style.overflow = '';
+  });
+
+  it('is reset when the editor is removed', () => {
+    document.body.style.overflow = 'auto';
+    const { unmount } = render(<MDEditor value="" />);
+    fireEvent.click(screen.getByLabelText('Toggle fullscreen (ctrl + 0)'));
+    expect(document.body.style.overflow).toBe('hidden');
+    unmount();
+    expect(document.body.style.overflow).toBe('auto');
+  });
+
+  it('is reset when an editor that started in fullscreen leaves it', () => {
+    render(<MDEditor value="" fullscreen />);
+    expect(document.body.style.overflow).toBe('hidden');
+    fireEvent.click(screen.getByLabelText('Toggle fullscreen (ctrl + 0)'));
+    expect(document.body.style.overflow).toBe('');
+  });
+});
