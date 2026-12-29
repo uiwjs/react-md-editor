@@ -204,7 +204,8 @@ export function createMDEditor<
       useMemo(() => height !== state.height && dispatch({ height: height }), [height]);
       useMemo(
         () => height !== state.height && onHeightChange && onHeightChange(state.height, height, state),
-        [height, onHeightChange, state],
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+        [height, state.height],
       );
       // eslint-disable-next-line react-hooks/exhaustive-deps
       useMemo(() => commands !== state.commands && dispatch({ commands: cmds }), [props.commands, commandsFilter]);

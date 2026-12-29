@@ -211,3 +211,25 @@ describe('body overflow in fullscreen', () => {
     expect(document.body.style.overflow).toBe('');
   });
 });
+
+it('calls onHeightChange only when the height changes', () => {
+  const onHeightChange = jest.fn();
+  const MyComponent = () => {
+    const [value, setValue] = React.useState('');
+    return (
+      <MDEditor
+        value={value}
+        height={200}
+        textareaProps={{ title: 'test' }}
+        onChange={(value) => setValue(value || '')}
+        onHeightChange={(height) => onHeightChange(height)}
+      />
+    );
+  };
+  const { container } = render(<MyComponent />);
+  fireEvent.mouseDown(container.querySelector('.w-md-editor-bar')!, { clientY: 200 });
+  fireEvent.mouseMove(document, { clientY: 300 });
+  fireEvent.mouseUp(document);
+  fireEvent.change(screen.getByTitle('test'), { target: { value: 'hello' } });
+  expect(onHeightChange.mock.calls).toEqual([[300]]);
+});
