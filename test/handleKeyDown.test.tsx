@@ -139,3 +139,16 @@ it.each([
   const textarea = pressTab(value, start, start + selected.length, shiftKey);
   expect(textarea.value.slice(textarea.selectionStart, textarea.selectionEnd)).toBe(expected);
 });
+
+it.each([
+  ['- a\n  - b', '- a\n  - b\n  - '],
+  ['* a\n\t* b', '* a\n\t* b\n\t* '],
+  ['1. a\n   1. b', '1. a\n   1. b\n   2. '],
+  ['- a\n  - [x] b', '- a\n  - [x] b\n  - [ ] '],
+])('continues an indented list on Enter: %j', (value, expected) => {
+  expect(pressEnter(value).value).toBe(expected);
+});
+
+it('ends an indented list on Enter when the item is empty', () => {
+  expect(pressEnter('- a\n  - b\n  - ').value).toBe('- a\n  - b\n');
+});
