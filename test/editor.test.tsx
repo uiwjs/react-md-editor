@@ -114,6 +114,29 @@ it('MDEditor KeyboardEvent onHeightChange', async () => {
   expect(handleChange).toHaveLength(3);
 });
 
+describe('drag bar', () => {
+  const drag = (container: HTMLElement, from: number, to: number) => {
+    fireEvent.mouseDown(container.querySelector('.w-md-editor-bar')!, { clientY: from });
+    fireEvent.mouseMove(document, { clientY: to });
+    fireEvent.mouseUp(document);
+  };
+
+  it('uses the current minHeight and maxHeight', () => {
+    const { container, rerender } = render(<MDEditor value="" height={200} minHeight={150} maxHeight={300} />);
+    rerender(<MDEditor value="" height={200} minHeight={50} maxHeight={600} />);
+    drag(container, 200, 500);
+    expect(container.firstChild).toHaveStyle({ height: '500px' });
+    drag(container, 500, 80);
+    expect(container.firstChild).toHaveStyle({ height: '80px' });
+  });
+
+  it('can be dragged to the top edge of the window', () => {
+    const { container } = render(<MDEditor value="" height={400} />);
+    drag(container, 200, 0);
+    expect(container.firstChild).toHaveStyle({ height: '200px' });
+  });
+});
+
 it('calls onClick and still closes an open toolbar menu', () => {
   const handleClick = jest.fn();
   const { container } = render(<MDEditor value="" textareaProps={{ title: 'test' }} onClick={handleClick} />);
