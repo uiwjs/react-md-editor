@@ -111,7 +111,7 @@ export default function handleKeyDown(
   } else if (
     e.keyCode === 13 &&
     e.code.toLowerCase() === 'enter' &&
-    (/^(-|\*)\s/.test(currentLineStr) || /^\d+\.\s/.test(currentLineStr)) &&
+    /^[ \t]*(?:[-*]|\d+\.)\s/.test(currentLineStr) &&
     !e.shiftKey
   ) {
     /**
@@ -120,7 +120,7 @@ export default function handleKeyDown(
     stopPropagation(e);
     const atEndOfLine = target.selectionEnd === target.value.length || target.value[target.selectionEnd] === '\n';
     const emptyListItem =
-      /^(?:[-*]|\d+\.)\s+$/.test(currentLineStr) || /^- \[[ xX]\]\s*$/.test(currentLineStr);
+      /^[ \t]*(?:[-*]|\d+\.)\s+$/.test(currentLineStr) || /^[ \t]*- \[[ xX]\]\s*$/.test(currentLineStr);
     if (target.selectionStart === target.selectionEnd && atEndOfLine && emptyListItem) {
       textArea.setSelectionRange({
         start: target.selectionStart - currentLineStr.length,
@@ -128,24 +128,22 @@ export default function handleKeyDown(
       });
       return insertTextAtPosition(target, '');
     }
-    let startStr = '\n- ';
+    const listItem = currentLineStr.trimStart();
+    const indent = currentLineStr.slice(0, currentLineStr.length - listItem.length);
+    let startStr = '- ';
 
-    if (currentLineStr.startsWith('*')) {
-      startStr = '\n* ';
+    if (listItem.startsWith('*')) {
+      startStr = '* ';
     }
 
-    if (
-      currentLineStr.startsWith('- [ ]') ||
-      currentLineStr.startsWith('- [X]') ||
-      currentLineStr.startsWith('- [x]')
-    ) {
-      startStr = '\n- [ ] ';
+    if (listItem.startsWith('- [ ]') || listItem.startsWith('- [X]') || listItem.startsWith('- [x]')) {
+      startStr = '- [ ] ';
     }
 
-    if (/^\d+\.\s/.test(currentLineStr)) {
-      startStr = `\n${parseInt(currentLineStr) + 1}. `;
+    if (/^\d+\.\s/.test(listItem)) {
+      startStr = `${parseInt(listItem) + 1}. `;
     }
-    return insertTextAtPosition(target, startStr);
+    return insertTextAtPosition(target, `\n${indent}${startStr}`);
   } else if (e.code && e.code.toLowerCase() === 'keyd' && e.ctrlKey) {
     // Duplicate lines
     stopPropagation(e);
