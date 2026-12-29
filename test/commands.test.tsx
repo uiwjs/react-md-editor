@@ -35,6 +35,22 @@ it('MDEditor commands bold', async () => {
   expect(inputNode).toHaveValue('**title**');
 });
 
+it.each([
+  ['- ', 'Add unordered list (ctrl + shift + u)'],
+  ['> ', 'Insert a quote (ctrl + q)'],
+])('keeps the text selected when "%s" is added after two empty lines', (marker, title) => {
+  const MyComponent = () => {
+    const [value, setValue] = React.useState('intro\n\n\nitem');
+    return <MDEditor value={value} textareaProps={{ title: 'test' }} onChange={(value) => setValue(value || '')} />;
+  };
+  render(<MyComponent />);
+  const input = screen.getByTitle<HTMLTextAreaElement>('test');
+  input.setSelectionRange(8, 12);
+  fireEvent.click(screen.getByTitle(title));
+  expect(input).toHaveValue(`intro\n\n\n${marker}item`);
+  expect(input.value.slice(input.selectionStart, input.selectionEnd)).toBe(`${marker}item`);
+});
+
 it('MDEditor commands italic', async () => {
   const MyComponent = () => {
     const [value, setValue] = React.useState('title');
