@@ -217,6 +217,23 @@ it('MDEditor commands quote', async () => {
   expect(inputNode).toHaveValue('> title');
 });
 
+it.each([
+  ['a quote between two lines', 'before\n> title\nafter', 'before\ntitle\nafter'],
+  ['a quote with empty lines around it', 'before\n\n> title\n\nafter', 'before\n\ntitle\n\nafter'],
+])('MDEditor commands quote keeps the lines around it when it removes %s', (_, initial, expected) => {
+  const MyComponent = () => {
+    const [value, setValue] = React.useState(initial);
+    return <MDEditor value={value} textareaProps={{ title: 'test' }} onChange={(value) => setValue(value || '')} />;
+  };
+  render(<MyComponent />);
+  const input = screen.getByTitle<HTMLTextAreaElement>('test');
+  const start = initial.indexOf('> title');
+  input.setSelectionRange(start, start + '> title'.length);
+  fireEvent.click(screen.getByLabelText('Insert a quote (ctrl + q)'));
+  expect(input).toHaveValue(expected);
+  expect(input.value.slice(input.selectionStart, input.selectionEnd)).toBe('title');
+});
+
 it('MDEditor commands HR', async () => {
   const MyComponent = () => {
     const [value, setValue] = React.useState('title');

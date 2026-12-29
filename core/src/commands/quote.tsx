@@ -28,13 +28,16 @@ export const quote: ICommand = {
       prefix: state.command.prefix!,
     });
     const state1 = api.setSelectionRange(newSelectionRange);
-    const breaksBeforeCount = getBreaksNeededForEmptyLineBefore(state1.text, state1.selection.start);
+    const modifiedText = insertBeforeEachLine(state1.selectedText, state.command.prefix!);
+    // A quote needs empty lines around it, the text that is left when it is removed does not
+    const isRemoved = modifiedText.insertionLength < 0;
+
+    const breaksBeforeCount = isRemoved ? 0 : getBreaksNeededForEmptyLineBefore(state1.text, state1.selection.start);
     const breaksBefore = Array(breaksBeforeCount + 1).join('\n');
 
-    const breaksAfterCount = getBreaksNeededForEmptyLineAfter(state1.text, state1.selection.end);
+    const breaksAfterCount = isRemoved ? 0 : getBreaksNeededForEmptyLineAfter(state1.text, state1.selection.end);
     const breaksAfter = Array(breaksAfterCount + 1).join('\n');
 
-    const modifiedText = insertBeforeEachLine(state1.selectedText, state.command.prefix!);
     api.replaceSelection(`${breaksBefore}${modifiedText.modifiedText}${breaksAfter}`);
 
     const selectionStart = state1.selection.start + breaksBeforeCount;
