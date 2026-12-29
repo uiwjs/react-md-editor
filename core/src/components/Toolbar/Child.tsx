@@ -21,6 +21,6 @@ export default function Child(props: ChildProps) {
       </div>
     ),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [commands, barPopup, groupName, prefixCls],
+    [children, commands, barPopup, groupName, prefixCls],
   );
 }
