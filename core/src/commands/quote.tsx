@@ -26,6 +26,7 @@ export const quote: ICommand = {
       text: state.text,
       selection: state.selection,
       prefix: state.command.prefix!,
+      suffix: '',
     });
     const state1 = api.setSelectionRange(newSelectionRange);
     const modifiedText = insertBeforeEachLine(state1.selectedText, state.command.prefix!);
