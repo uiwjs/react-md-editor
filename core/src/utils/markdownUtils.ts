@@ -88,7 +88,7 @@ export function getBreaksNeededForEmptyLineBefore(text = '', startPosition: numb
 
   let neededBreaks = 2;
   let isInFirstLine = true;
-  for (let i = startPosition - 1; i >= 0 && neededBreaks >= 0; i--) {
+  for (let i = startPosition - 1; i >= 0 && neededBreaks > 0; i--) {
     switch (text.charCodeAt(i)) {
       case 32: // blank space
         continue;
@@ -117,7 +117,7 @@ export function getBreaksNeededForEmptyLineAfter(text = '', startPosition: numbe
 
   let neededBreaks = 2;
   let isInLastLine = true;
-  for (let i = startPosition; i < text.length && neededBreaks >= 0; i++) {
+  for (let i = startPosition; i < text.length && neededBreaks > 0; i++) {
     switch (text.charCodeAt(i)) {
       case 32:
         continue;
