@@ -18,7 +18,7 @@ export const makeList = (
   const newSelectionRange =
     selectionStrategy === 'line'
       ? selectLine({ text: state.text, selection: state.selection })
-      : selectWord({ text: state.text, selection: state.selection, prefix: state.command.prefix! });
+      : selectWord({ text: state.text, selection: state.selection, prefix: state.command.prefix!, suffix: '' });
   const state1 = api.setSelectionRange(newSelectionRange);
 
   const breaksBeforeCount = getBreaksNeededForEmptyLineBefore(state1.text, state1.selection.start);

@@ -744,3 +744,20 @@ it('renders the popup of a custom command with the current state', () => {
   fireEvent.change(input, { target: { value: 'abc' } });
   expect(input).toHaveValue('abc');
 });
+
+it.each([
+  ['- ', 'Add unordered list (ctrl + shift + u)'],
+  ['1. ', 'Add ordered list (ctrl + shift + o)'],
+  ['- [ ] ', 'Add checked list (ctrl + shift + c)'],
+  ['> ', 'Insert a quote (ctrl + q)'],
+])('removes the marker "%s" when nothing is selected', (marker, title) => {
+  const MyComponent = () => {
+    const [value, setValue] = React.useState(`${marker}title`);
+    return <MDEditor value={value} textareaProps={{ title: 'test' }} onChange={(value) => setValue(value || '')} />;
+  };
+  render(<MyComponent />);
+  const input = screen.getByTitle<HTMLTextAreaElement>('test');
+  input.setSelectionRange(marker.length + 2, marker.length + 2);
+  fireEvent.click(screen.getByTitle(title));
+  expect(input).toHaveValue('title');
+});
