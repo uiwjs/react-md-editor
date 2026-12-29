@@ -7,7 +7,7 @@ import TestRenderer from 'react-test-renderer';
 import { render, fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom';
-import MDEditor from '../core/src';
+import MDEditor, { type ICommand } from '../core/src';
 import MDEditorCommon from '../core/src/index.common';
 import MDEditorNoHighlight from '../core/src/index.nohighlight';
 
@@ -69,6 +69,17 @@ it('renders the toolbar with the current components', () => {
   expect(screen.getByTitle('count')).toHaveTextContent('0');
   fireEvent.click(screen.getByText('Add'));
   expect(screen.getByTitle('count')).toHaveTextContent('1');
+});
+
+it('filters the toolbar with the current commandsFilter', () => {
+  const hide = (name: string) => (command: ICommand) => (command.keyCommand === name ? false : command);
+  const { rerender } = render(<MDEditor value="" commandsFilter={hide('bold')} />);
+  expect(screen.queryByTitle(/^Add bold text/)).toBeNull();
+  expect(screen.queryByTitle(/^Toggle fullscreen/)).not.toBeNull();
+
+  rerender(<MDEditor value="" commandsFilter={hide('fullscreen')} />);
+  expect(screen.queryByTitle(/^Add bold text/)).not.toBeNull();
+  expect(screen.queryByTitle(/^Toggle fullscreen/)).toBeNull();
 });
 
 it('MDEditor KeyboardEvent onChange', async () => {

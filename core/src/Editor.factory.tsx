@@ -207,11 +207,11 @@ export function createMDEditor<
         [height, onHeightChange, state],
       );
       // eslint-disable-next-line react-hooks/exhaustive-deps
-      useMemo(() => commands !== state.commands && dispatch({ commands: cmds }), [props.commands]);
+      useMemo(() => commands !== state.commands && dispatch({ commands: cmds }), [props.commands, commandsFilter]);
       // eslint-disable-next-line react-hooks/exhaustive-deps
       useMemo(
         () => extraCommands !== state.extraCommands && dispatch({ extraCommands: extraCmds }),
-        [props.extraCommands],
+        [props.extraCommands, commandsFilter],
       );
 
       useIsomorphicLayoutEffect(() => {
