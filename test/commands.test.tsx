@@ -709,3 +709,21 @@ it('MDEditor commands heading1 keeps the cursor on the line when the heading is 
   expect(input).toHaveValue('title\nlast line');
   expect([input.selectionStart, input.selectionEnd]).toEqual([0, 0]);
 });
+
+it('renders the popup of a custom command with the current state', () => {
+  const MyComponent = () => {
+    const [name, setName] = React.useState('');
+    const custom = commands.group([], {
+      name: 'custom',
+      groupName: 'custom',
+      buttonProps: { 'aria-label': 'Open popup' },
+      children: () => <input title="name" value={name} onChange={(evn) => setName(evn.target.value)} />,
+    });
+    return <MDEditor value="" commands={[custom]} />;
+  };
+  render(<MyComponent />);
+  fireEvent.click(screen.getByLabelText('Open popup'));
+  const input = screen.getByTitle('name');
+  fireEvent.change(input, { target: { value: 'abc' } });
+  expect(input).toHaveValue('abc');
+});
