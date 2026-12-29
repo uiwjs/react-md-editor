@@ -9,25 +9,28 @@ export interface IDragBarProps extends IProps {
   onChange: (value: number) => void;
 }
 
+function getClientY(event: Event) {
+  const touch = (event as TouchEvent).changedTouches?.[0];
+  return (touch || (event as MouseEvent)).clientY;
+}
+
 const DragBar: React.FC<IDragBarProps> = (props) => {
-  const { prefixCls, onChange } = props || {};
+  const { prefixCls } = props || {};
   const $dom = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ height: number; dragY: number }>();
-  const heightRef = useRef(props.height);
+  // The listeners are only added once, so they read the current props from here.
+  const propsRef = useRef(props);
 
   useEffect(() => {
-    if (heightRef.current !== props.height) {
-      heightRef.current = props.height;
-    }
-  }, [props.height]);
+    propsRef.current = props;
+  });
 
   function handleMouseMove(event: Event) {
     if (dragRef.current) {
-      const clientY =
-        (event as unknown as MouseEvent).clientY || (event as unknown as TouchEvent).changedTouches[0]?.clientY;
-      const newHeight = dragRef.current.height + clientY - dragRef.current.dragY;
-      if (newHeight >= props.minHeight && newHeight <= props.maxHeight) {
-        onChange && onChange(dragRef.current.height + (clientY - dragRef.current.dragY));
+      const { minHeight, maxHeight, onChange } = propsRef.current;
+      const newHeight = dragRef.current.height + getClientY(event) - dragRef.current.dragY;
+      if (newHeight >= minHeight && newHeight <= maxHeight) {
+        onChange && onChange(newHeight);
       }
     }
   }
@@ -40,11 +43,9 @@ const DragBar: React.FC<IDragBarProps> = (props) => {
   }
   function handleMouseDown(event: Event) {
     event.preventDefault();
-    const clientY =
-      (event as unknown as MouseEvent).clientY || (event as unknown as TouchEvent).changedTouches[0]?.clientY;
     dragRef.current = {
-      height: heightRef.current,
-      dragY: clientY,
+      height: propsRef.current.height,
+      dragY: getClientY(event),
     };
     document.addEventListener('mousemove', handleMouseMove);
     document.addEventListener('mouseup', handleMouseUp);
