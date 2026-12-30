@@ -79,7 +79,7 @@ export function ToolbarItems(props: IToolbarProps) {
               })
             : undefined;
         const disabled = !!editorDisabled || !!(barPopup && preview === 'preview' && !/(preview|fullscreen)/.test(item.keyCommand));
-        const render = components?.toolbar || item.render;
+        const render = item.render || components?.toolbar;
         const com = (
           render && typeof render === 'function' ? render(item, !!disabled, handleClick, idx) : null
         ) as React.ReactElement;
