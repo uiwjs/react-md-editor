@@ -233,3 +233,18 @@ it('calls onHeightChange only when the height changes', () => {
   fireEvent.change(screen.getByTitle('test'), { target: { value: 'hello' } });
   expect(onHeightChange.mock.calls).toEqual([[300]]);
 });
+
+it('keeps textareaProps.style', () => {
+  const textareaProps = { title: 'styled', style: { letterSpacing: '2px' } };
+  const { rerender } = render(<MDEditor value="" textareaProps={textareaProps} />);
+  expect(screen.getByTitle('styled').style.letterSpacing).toBe('2px');
+
+  rerender(<MDEditor value="" textareaProps={textareaProps} highlightEnable={false} />);
+  expect(screen.getByTitle('styled').style.letterSpacing).toBe('2px');
+  expect(screen.getByTitle('styled').style.overflow).toBe('auto');
+
+  rerender(
+    <MDEditor value="" textareaProps={textareaProps} components={{ textarea: (props) => <textarea {...(props as {})} /> }} />,
+  );
+  expect(screen.getByTitle('styled').style.letterSpacing).toBe('2px');
+});
