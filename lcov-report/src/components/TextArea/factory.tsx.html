@@ -30,9 +30,9 @@
         
             
             <div class='fl pad1y space-right2'>
-                <span class="strong">77.14% </span>
+                <span class="strong">80% </span>
                 <span class="quiet">Branches</span>
-                <span class='fraction'>27/35</span>
+                <span class='fraction'>28/35</span>
             </div>
         
             
@@ -185,7 +185,8 @@
 <a name='L120'></a><a href='#L120'>120</a>
 <a name='L121'></a><a href='#L121'>121</a>
 <a name='L122'></a><a href='#L122'>122</a>
-<a name='L123'></a><a href='#L123'>123</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<a name='L123'></a><a href='#L123'>123</a>
+<a name='L124'></a><a href='#L124'>124</a></td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -233,26 +234,26 @@
 <span class="cline-any cline-yes">33x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-yes">33x</span>
-<span class="cline-any cline-yes">591x</span>
+<span class="cline-any cline-yes">595x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">591x</span>
-<span class="cline-any cline-yes">591x</span>
-<span class="cline-any cline-yes">591x</span>
-<span class="cline-any cline-yes">591x</span>
-<span class="cline-any cline-yes">591x</span>
-<span class="cline-any cline-yes">170x</span>
-<span class="cline-any cline-yes">170x</span>
-<span class="cline-any cline-yes">170x</span>
-<span class="cline-any cline-yes">170x</span>
+<span class="cline-any cline-yes">595x</span>
+<span class="cline-any cline-yes">595x</span>
+<span class="cline-any cline-yes">595x</span>
+<span class="cline-any cline-yes">595x</span>
+<span class="cline-any cline-yes">595x</span>
+<span class="cline-any cline-yes">171x</span>
+<span class="cline-any cline-yes">171x</span>
+<span class="cline-any cline-yes">171x</span>
+<span class="cline-any cline-yes">171x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">170x</span>
-<span class="cline-any cline-yes">170x</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">171x</span>
+<span class="cline-any cline-yes">171x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">591x</span>
-<span class="cline-any cline-yes">170x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">595x</span>
+<span class="cline-any cline-yes">171x</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
 <span class="cline-any cline-no">&nbsp;</span>
@@ -261,13 +262,14 @@
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">591x</span>
-<span class="cline-any cline-yes">591x</span>
-<span class="cline-any cline-yes">591x</span>
+<span class="cline-any cline-yes">595x</span>
+<span class="cline-any cline-yes">595x</span>
+<span class="cline-any cline-yes">595x</span>
 <span class="cline-any cline-yes">257x</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
-<span class="cline-any cline-yes">591x</span>
+<span class="cline-any cline-yes">595x</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
 <span class="cline-any cline-neutral">&nbsp;</span>
@@ -393,7 +395,7 @@ export function createTextArea(options?: { Markdown?: MarkdownComponent; useMinH
       &lt;div ref={warp} className={`${prefixCls}-area ${className || <span class="branch-1 cbranch-no" title="branch not covered" >''}</span>`} onScroll={onScroll}&gt;
         &lt;div className={`${prefixCls}-text`} style={useMinHeight ? { minHeight } : undefined}&gt;
           {renderTextarea ? (
-<span class="branch-0 cbranch-no" title="branch not covered" >            React.cloneElement(</span>
+            React.cloneElement(
               renderTextarea(
                 {
                   ...inputProps,
@@ -405,6 +407,7 @@ export function createTextArea(options?: { Markdown?: MarkdownComponent; useMinH
                   style: {
                     WebkitTextFillColor: 'inherit',
                     overflow: 'auto',
+                    ...inputProps.style,
                   },
                 },
                 {
@@ -421,7 +424,7 @@ export function createTextArea(options?: { Markdown?: MarkdownComponent; useMinH
           ) : (
             &lt;Fragment&gt;
               {MarkdownComponent &amp;&amp; highlightEnable &amp;&amp; &lt;MarkdownComponent prefixCls={prefixCls} /&gt;}
-              &lt;Textarea prefixCls={prefixCls} {...inputProps} style={textStyle} /&gt;
+              &lt;Textarea prefixCls={prefixCls} {...inputProps} style={{ ...textStyle, ...inputProps.style }} /&gt;
             &lt;/Fragment&gt;
           )}
         &lt;/div&gt;
@@ -436,7 +439,7 @@ export function createTextArea(options?: { Markdown?: MarkdownComponent; useMinH
             <div class='footer quiet pad2 space-top1 center small'>
                 Code coverage generated by
                 <a href="https://istanbul.js.org/" target="_blank" rel="noopener noreferrer">istanbul</a>
-                at 2026-12-30T06:18:56.614Z
+                at 2026-12-30T06:19:53.043Z
             </div>
         <script src="../../../prettify.js"></script>
         <script>
