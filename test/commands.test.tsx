@@ -777,3 +777,21 @@ it.each([
   fireEvent.click(screen.getByTitle(title));
   expect(input).toHaveValue('title');
 });
+
+it.each([
+  ['one item', '1. first\n2. second', 14, 14, '1. first\nsecond'],
+  ['selected items', '2. second\n3. third', 0, 18, 'second\nthird'],
+  ['a number with two digits', '10. tenth', 6, 6, 'tenth'],
+  ['new items', 'first\nsecond', 0, 12, '1. first\n2. second'],
+  ['a year', '2024 was good', 0, 13, '1. 2024 was good'],
+])('orders a list or removes any number, %s', (_, before, start, end, after) => {
+  const MyComponent = () => {
+    const [value, setValue] = React.useState(before);
+    return <MDEditor value={value} textareaProps={{ title: 'test' }} onChange={(value) => setValue(value || '')} />;
+  };
+  render(<MyComponent />);
+  const input = screen.getByTitle<HTMLTextAreaElement>('test');
+  input.setSelectionRange(start, end);
+  fireEvent.click(screen.getByTitle('Add ordered list (ctrl + shift + o)'));
+  expect(input).toHaveValue(after);
+});

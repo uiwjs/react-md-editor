@@ -73,6 +73,8 @@ export const unorderedListCommand: ICommand = {
   },
 };
 
+const getOrderedMarker = (line: string) => /^\d+\. /.exec(line)?.[0];
+
 export const orderedListCommand: ICommand = {
   name: 'ordered-list',
   keyCommand: 'list',
@@ -88,7 +90,14 @@ export const orderedListCommand: ICommand = {
     </svg>
   ),
   execute: (state: ExecuteState, api: TextAreaTextApi) => {
-    makeList(state, api, (item, index) => `${index + 1}. `);
+    // An item can have any number, use the one that is there so that it gets removed
+    const { start } = selectLine({ text: state.text, selection: state.selection });
+    const prefix = getOrderedMarker(state.text.slice(start)) || state.command.prefix;
+    makeList(
+      { ...state, command: { ...state.command, prefix } },
+      api,
+      (item, index) => getOrderedMarker(item) || `${index + 1}. `,
+    );
   },
 };
 
