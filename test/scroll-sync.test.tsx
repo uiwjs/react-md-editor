@@ -66,3 +66,10 @@ describe('live preview scroll synchronization', () => {
     expect(input.scrollTop).toBe(120);
   });
 });
+
+it('calls textareaProps.onScroll', () => {
+  const handleScroll = jest.fn();
+  const { container } = render(<Editor value="text" textareaProps={{ onScroll: handleScroll }} />);
+  fireEvent.scroll(container.querySelector('.w-md-editor-area')!);
+  expect(handleScroll).toHaveBeenCalledTimes(1);
+});
