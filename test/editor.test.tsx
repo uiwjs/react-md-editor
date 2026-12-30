@@ -71,6 +71,20 @@ it('renders the toolbar with the current components', () => {
   expect(screen.getByTitle('count')).toHaveTextContent('1');
 });
 
+it('prefers the render of a command to components.toolbar', () => {
+  const bold: ICommand = { name: 'bold', keyCommand: 'bold' };
+  const custom: ICommand = { name: 'custom', keyCommand: 'custom', render: () => <b title="custom">from the command</b> };
+  render(
+    <MDEditor
+      value=""
+      commands={[custom, bold]}
+      components={{ toolbar: (command) => <i title={command.name}>from the toolbar</i> }}
+    />,
+  );
+  expect(screen.getByTitle('custom')).toHaveTextContent('from the command');
+  expect(screen.getByTitle('bold')).toHaveTextContent('from the toolbar');
+});
+
 it('filters the toolbar with the current commandsFilter', () => {
   const hide = (name: string) => (command: ICommand) => (command.keyCommand === name ? false : command);
   const { rerender } = render(<MDEditor value="" commandsFilter={hide('bold')} />);
