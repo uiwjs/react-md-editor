@@ -96,6 +96,7 @@ export function createTextArea(options?: { Markdown?: MarkdownComponent; useMinH
                   style: {
                     WebkitTextFillColor: 'inherit',
                     overflow: 'auto',
+                    ...inputProps.style,
                   },
                 },
                 {
@@ -112,7 +113,7 @@ export function createTextArea(options?: { Markdown?: MarkdownComponent; useMinH
           ) : (
             <Fragment>
               {MarkdownComponent && highlightEnable && <MarkdownComponent prefixCls={prefixCls} />}
-              <Textarea prefixCls={prefixCls} {...inputProps} style={textStyle} />
+              <Textarea prefixCls={prefixCls} {...inputProps} style={{ ...textStyle, ...inputProps.style }} />
             </Fragment>
           )}
         </div>
