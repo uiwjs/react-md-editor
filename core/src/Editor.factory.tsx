@@ -375,7 +375,10 @@ export function createMDEditor<
                   {...textareaProps}
                   onChange={changeHandle}
                   renderTextarea={components?.textarea || renderTextarea}
-                  onScroll={(e: React.UIEvent<HTMLDivElement>) => handleScroll(e, 'text')}
+                  onScroll={(e: React.UIEvent<HTMLDivElement>) => {
+                    textareaProps?.onScroll?.(e);
+                    handleScroll(e, 'text');
+                  }}
                 />
               )}
               {/(live|preview)/.test(state.preview || '') && mdPreview}
