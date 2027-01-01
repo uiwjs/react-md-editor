@@ -34,6 +34,15 @@ describe.each([
   ['default', MDEditor],
   ['common', MDEditorCommon],
 ] as const)('%s Markdown highlight layout', (_mode, Editor) => {
+  it('keeps highlighted table headers at the same font weight as the textarea', () => {
+    const markdown = '| Name | Comment |\n| --- | --- |\n| Alice | Hello |';
+    const { container } = render(<Editor value={markdown} preview="edit" />);
+
+    // The preview stylesheet makes .token.important bold inside .wmde-markdown.
+    expect(container.querySelector('.w-md-editor-text-pre .token.table-header.important')).not.toBeNull();
+    expect(blockAfter(textPreStyles || '', '.token.table-header')).toContain('font-weight: unset !important;');
+  });
+
   it.each([
     ['ordered lists', '1. one\n2. two', 'list'],
     ['bullet lists', '* one\n- two', 'list'],
