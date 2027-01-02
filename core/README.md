@@ -1219,6 +1219,7 @@ As always, thanks to our amazing contributors!
 <a href="https://github.com/TariQMah" title="Tariq Mahmood "><img src="https://avatars.githubusercontent.com/u/21140774?v=4" width="42;" alt="Tariq Mahmood "/></a>
 <a href="https://github.com/toresbe" title="Tore Sinding Bekkedal"><img src="https://avatars.githubusercontent.com/u/1761606?v=4" width="42;" alt="Tore Sinding Bekkedal"/></a>
 <a href="https://github.com/valenfv" title="Valentin"><img src="https://avatars.githubusercontent.com/u/34139820?v=4" width="42;" alt="Valentin"/></a>
+<a href="https://github.com/bishoe01" title="bishoe01"><img src="https://avatars.githubusercontent.com/u/50870343?v=4" width="42;" alt="bishoe01"/></a>
 <a href="https://github.com/jmtes" title="juno tesoro"><img src="https://avatars.githubusercontent.com/u/38450133?v=4" width="42;" alt="juno tesoro"/></a>
 <a href="https://github.com/juspky" title="juspky"><img src="https://avatars.githubusercontent.com/u/11074890?v=4" width="42;" alt="juspky"/></a>
 <a href="https://github.com/ryicoh" title="ryicoh"><img src="https://avatars.githubusercontent.com/u/37844673?v=4" width="42;" alt="ryicoh"/></a>
