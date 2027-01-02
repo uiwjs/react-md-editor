@@ -92,11 +92,21 @@ export const orderedListCommand: ICommand = {
   execute: (state: ExecuteState, api: TextAreaTextApi) => {
     // An item can have any number, use the one that is there so that it gets removed
     const { start } = selectLine({ text: state.text, selection: state.selection });
-    const prefix = getOrderedMarker(state.text.slice(start)) || state.command.prefix;
+    const marker = getOrderedMarker(state.text.slice(start));
+    const prefix = marker || state.command.prefix;
+    let selectionStrategy: 'word' | 'line' = 'word';
+    if (marker && state.selection.start === state.selection.end) {
+      const word = selectWord({ text: state.text, selection: state.selection, prefix: marker, suffix: '' });
+      // Keep the existing word selection when it already contains the line's marker.
+      if (word.start !== start || !state.text.slice(word.start, word.end).startsWith(marker)) {
+        selectionStrategy = 'line';
+      }
+    }
     makeList(
       { ...state, command: { ...state.command, prefix } },
       api,
       (item, index) => getOrderedMarker(item) || `${index + 1}. `,
+      selectionStrategy,
     );
   },
 };
